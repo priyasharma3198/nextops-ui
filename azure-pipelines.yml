@@ -1,0 +1,15 @@
+trigger: none
+pool: priyapool
+stages:
+- stage: build
+  displayName: Build stage
+  jobs:
+  - job: build
+    displayName: Build job
+    steps:
+    - task: PowerShell@2
+      displayName: install dependency
+      inputs:
+        targetType: 'inline'
+        script: 'npm install'
+

@@ -28,6 +28,10 @@ stages:
           if ($LASTEXITCODE -ne 0) {
               throw "npm install failed with exit code $LASTEXITCODE"
           }
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: 'npm run build'
     # - task: PowerShell@2
     #   displayName: Install dependency
     #   inputs:

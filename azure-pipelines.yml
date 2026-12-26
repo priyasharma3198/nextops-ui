@@ -32,6 +32,12 @@ stages:
       inputs:
         targetType: 'inline'
         script: 'npm run build'
+
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory/dist)'
+        ArtifactName: 'nextops-ui'
+        publishLocation: 'Container'
     # - task: PowerShell@2
     #   displayName: Install dependency
     #   inputs:

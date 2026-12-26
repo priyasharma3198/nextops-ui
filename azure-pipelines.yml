@@ -16,14 +16,14 @@ stages:
 
           node.exe --version
           npm.cmd --version
-    - task: PowerShell@2
-      displayName: Install dependency
-      inputs:
-        targetType: inline
-        script: |
-          $env:Path += ";C:\Program Files\nodejs"
+    # - task: PowerShell@2
+    #   displayName: Install dependency
+    #   inputs:
+    #     targetType: inline
+    #     script: |
+    #       $env:Path += ";C:\Program Files\nodejs"
 
-          npm.cmd install
+    #       npm.cmd install
     
     - task: PowerShell@2
       displayName: install dependency

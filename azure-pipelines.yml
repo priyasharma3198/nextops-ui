@@ -16,6 +16,18 @@ stages:
 
           node.exe --version
           npm.cmd --version
+    - task: PowerShell@2
+      displayName: 'install dependency'
+      inputs:
+        targetType: 'inline'
+        script: |
+          cd "$(Build.SourcesDirectory)"
+          node --version
+          npm --version
+          npm install
+          if ($LASTEXITCODE -ne 0) {
+              throw "npm install failed with exit code $LASTEXITCODE"
+          }
     # - task: PowerShell@2
     #   displayName: Install dependency
     #   inputs:
@@ -25,8 +37,8 @@ stages:
 
     #       npm.cmd install
     
-    - task: PowerShell@2
-      displayName: install dependency
-      inputs:
-        targetType: 'inline'
-        script: 'npm install'
+    # - task: PowerShell@2
+    #   displayName: install dependency
+    #   inputs:
+    #     targetType: 'inline'
+    #     script: 'npm install'

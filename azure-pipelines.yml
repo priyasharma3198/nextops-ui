@@ -52,3 +52,32 @@ stages:
     #   inputs:
     #     targetType: 'inline'
     #     script: 'npm install'
+- stage: deploy
+  displayName: deploy stage 
+  jobs:
+  - job: deploy
+    displayName: deploy
+    steps:
+    - task: DownloadPipelineArtifact@2
+      displayName: download artifact
+      inputs:
+        buildType: 'current'
+        artifactName: 'nextops-ui'
+        targetPath: '$(Pipeline.Workspace)/dist'
+    
+    - task: CopyFilesOverSSH@0
+      displayName: copy files over vm
+      inputs:
+        sshEndpoint: 'priya-connection'
+        sourceFolder: '$(Pipeline.Workspace)/dist'
+        contents: '**'
+        targetFolder: '/home/priyauser/nextops-ui'
+        readyTimeout: '20000'
+    
+    - task: SSH@0
+      displayName: deploy to ngnix
+      inputs:
+        sshEndpoint: 'priya-connection'
+        runOptions: 'inline'
+        inline: 'sudo cp -r /home/priyauser/nextops-ui/* /var/www/html'
+        readyTimeout: '20000'
